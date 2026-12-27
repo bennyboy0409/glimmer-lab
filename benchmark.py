@@ -1,6 +1,6 @@
 """Local-only llama-server comparison on the frozen 26 prompts. Python 3.10+."""
 import argparse, csv, hashlib, http.client, json, os, shutil, socket, subprocess
-import sys, time
+import sys, time, threading
 from pathlib import Path
 from analyze import DATA, read
 
@@ -12,6 +12,8 @@ ARMS = {
     'df15': ['--spec-type','draft-dflash2','--spec-draft-n-max','15'],
 }
 BASE_SHA = '84af091514b304c0ca3aee7ab4dbb69e1ea83cc52e805ccb82e4a1b3c66b127c'
+DRAFT_SHA = 'f60ab6dee1087d830cea161e8b9aa0190fe4e1dd857a78caa892aa2664f461d2'
+SSD_MIN_GIB = 10
 def sha(p):
     h = hashlib.sha256()
     with p.open('rb') as f:
@@ -50,9 +52,22 @@ def resources(out):
 
 def check(out,deadline):
     s=resources(out)
-    if (out/'STOP').exists() or time.monotonic()>deadline or s['ssd']<21 or min(s.get('ram',100),s.get('commit',100))<10:
+    if (out/'STOP').exists() or time.monotonic()>deadline or s['ssd']<=SSD_MIN_GIB or min(s.get('ram',100),s.get('commit',100))<10:
         raise RuntimeError(('stopped',s))
     return s
+
+def watch(proc, out, deadline, key, done):
+    """Keep the resource guard active even while the HTTP client is blocked."""
+    try:
+        with (out / 'watch.jsonl').open('a', encoding='utf-8') as f:
+            while not done.wait(3):
+                sample = dict(key=key, timestamp=time.time(), **resources(out))
+                f.write(json.dumps(sample)+'\n')
+                f.flush()
+                check(out, deadline)
+    except Exception as error:
+        print('Guard stopped',key,repr(error),flush=True)
+        if proc.poll() is None: proc.terminate()
 
 def run(args):
     inputs=json.loads((DATA/'prompt_ids.json').read_text())
@@ -70,13 +85,25 @@ def run(args):
     metadata=dict(server=sha(args.server),model=BASE_SHA,draft=sha(args.draft) if args.draft else None,
                   version=subprocess.check_output([args.server,'--version'],stderr=subprocess.STDOUT,timeout=20).decode(errors='replace'),
                   order=order,smoke=args.smoke,inputs=sha(DATA/'prompt_ids.json'))
-    (out/'plan.json').open('x').write(json.dumps(metadata,indent=2))
+    if args.draft and metadata['draft'] != DRAFT_SHA: raise ValueError('Draft GGUF mismatch')
+    metadata.update(ssd_min_gib=SSD_MIN_GIB, started=time.time(), runner=sha(Path(__file__)))
+    if args.resume:
+        old=json.loads((out/'plan.json').read_text())
+        if any(old[k]!=v for k,v in metadata.items() if k!='started'):
+            raise ValueError('Resume requires identical binaries, inputs, arms and code')
+    else:
+        with (out/'plan.json').open('x') as plan: plan.write(json.dumps(metadata,indent=2))
     if args.smoke: tasks=[tasks[0],tasks[-2]]
     for block in sorted({t['block'] for t in tasks}):
         rotation=block%len(order)
         for arm in order[rotation:]+order[:rotation]:
             check(out,deadline)
             key=f'b{block}-{arm}'
+            block_tasks=[t for t in tasks if t['block']==block]
+            complete=[(out/(key+'-'+t['id']+'.json')).is_file() for t in block_tasks]
+            if args.resume and all(complete):continue
+            if args.resume and any(complete):
+                raise ValueError('Partial arm: preserve raw files and restart this arm in a separate directory')
             with socket.socket() as sock:
                 sock.bind(('127.0.0.1',0))
                 port=sock.getsockname()[1]
@@ -84,9 +111,13 @@ def run(args):
                    '-ngl','99','-fa','on','--no-context-shift','--no-cache-prompt','-t','12']+ARMS[arm]
             cmd=[args.server,'-m',args.model]+flags
             if arm.startswith('df'): cmd+=['--spec-draft-model',args.draft,'--spec-draft-ngl','99']
-            log=out/(key+'.log')
+            log=out/(key+('-'+str(time.time_ns()) if args.resume else '')+'.log')
+            print('Starting',key,time.strftime('%H:%M:%S'),flush=True)
             with log.open('xb') as f:
                 p=subprocess.Popen(cmd,stdout=f,stderr=subprocess.STDOUT,creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0))
+                done=threading.Event()
+                monitor=threading.Thread(target=watch,args=(p,out,deadline,key,done),daemon=True)
+                monitor.start()
                 try:
                     start=time.monotonic()
                     while True:
@@ -109,10 +140,16 @@ def run(args):
                         elapsed=time.perf_counter()-begin
                         audit=validate(result,answers[k],ref[k]) if not args.smoke else dict(prefix=result['tokens']==answers[k][:32])
                         record=dict(arm=arm,id=k,block=block,wall=elapsed,flags=flags,resources=before,**audit,response=result)
-                        with (out/(key+'-'+k+'.json')).open('x',encoding='utf-8') as g: json.dump(record,g)
+                        dest=out/(key+'-'+k+'.json')
+                        tmp=dest.with_suffix('.partial-'+str(time.time_ns()))
+                        with tmp.open('x',encoding='utf-8') as g: json.dump(record,g)
+                        tmp.rename(dest)
                         print(key,k,round(elapsed,3),audit,flush=True)
-                        if args.smoke and not audit['prefix']:raise ValueError('Smoke prefix mismatch')
+                        if args.smoke and not audit['prefix']:
+                            print('Cross-backend prefix differs; retain for separate within-server comparison.',flush=True)
                 finally:
+                    done.set()
+                    monitor.join(timeout=5)
                     if p.poll() is None:
                         p.terminate()
                         try:p.wait(timeout=12)
@@ -124,4 +161,5 @@ if __name__=='__main__':
     ap.add_argument('--arms',choices=ARMS,nargs='+',default=['base','ng12','ng3'])
     ap.add_argument('--minutes',type=int,default=180)
     ap.add_argument('--smoke',action='store_true')
+    ap.add_argument('--resume',action='store_true')
     run(ap.parse_args())

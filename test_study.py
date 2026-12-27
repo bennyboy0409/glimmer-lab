@@ -1,11 +1,23 @@
 from unittest import TestCase
+from unittest.mock import patch
+from pathlib import Path
+from tempfile import TemporaryDirectory
 import json
 from analyze import read, DATA, metrics, paired
 from ngram_replay import suggest, replay
-from benchmark import validate, ARMS
+from benchmark import validate, ARMS, check
 import hashlib
 
 class Study(TestCase):
+    def test_disk_reserve(self):
+        with TemporaryDirectory() as tmp, patch('benchmark.resources') as resources:
+            for disk in (20, 10.1):
+                resources.return_value=dict(ssd=disk,ram=12,commit=25)
+                self.assertEqual(check(Path(tmp),float('inf'))['ssd'],disk)
+            for disk,ram,commit in [(10,12,25),(9.9,12,25),(18,9.9,25),(18,12,9.9)]:
+                resources.return_value=dict(ssd=disk,ram=ram,commit=commit)
+                with self.assertRaises(RuntimeError):check(Path(tmp),float('inf'))
+
     def setUp(self):
         self.rows=read()
 
@@ -43,3 +55,22 @@ class Study(TestCase):
             self.assertFalse(validate(good|bad,[5,9],ref)['exact'])
         self.assertEqual(ARMS['df7'][-1],'7')
         self.assertEqual(ARMS['df15'][-1],'15')
+
+    def test_vulkan_mismatch_reports_rate_and_position(self):
+        from summarize import measure
+        def row(k, ids, n, ms):
+            return dict(id=k, wall=2, exact=True, response=dict(tokens=ids, content="x", stop_type="eos",
+                        timings=dict(predicted_n=n, predicted_ms=ms)))
+        a=row("A",[1,2],2,100)
+        b=row("B",[1,2,3],3,400)
+        c=row("B",[1,4,3],3,400)
+        diff=measure([a,b],[a,c])
+        self.assertEqual(diff["server_decode_tps"],10)
+        self.assertEqual(diff["differences"],1)
+        self.assertEqual(diff["positions"][0]["panel_position"],2)
+        self.assertEqual(diff["positions"][0]["first_token"],2)
+        self.assertIsNone(diff["saved_pct"])
+        self.assertEqual(measure([a,b],[a,b])["saved_pct"],0)
+        for issue in [dict(content="y"),dict(stop_type="limit"),dict(truncated=True),dict(tokens=[])]:
+            v=dict(a,response=a["response"]|issue)
+            self.assertIsNone(measure([v],[a])["saved_pct"])

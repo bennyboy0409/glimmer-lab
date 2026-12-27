@@ -1,8 +1,16 @@
 # Externer Vergleich auf denselben Aufgaben
 
-**Stand vor dem ersten GPU-Lauf.** Die bisherigen Messungen liefen unter HIP. Für den neuen Vergleich liegt lokal die Vulkan-Version von llama-server aus LM Studio 2.89.0 (b4db4eb) vor. Der Server meldete eine Radeon 8060S und unterstützt die benötigten Optionen. Der Ressourcentest stoppte vor dem Laden des Modells. Die DFlash-Gewichte fehlen lokal. Keine Ergebnisse aus diesem Server werden als gemessen ausgewiesen.
+**Stand vor dem ersten GPU-Lauf.** Die bisherigen Messungen liefen unter HIP. Für den neuen Vergleich liegt lokal die Vulkan-Version von llama-server aus LM Studio 2.89.0 (b4db4eb) vor. Der Server meldete eine Radeon 8060S und unterstützt die benötigten Optionen. Der erste Ressourcentest stoppte vor dem Laden des Modells. Der folgende Plan beschreibt den neuen Versuch.
 
 [Meta](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B-GGUF/tree/main) liefert einen eigenen DFlash-2-Drafter für das Zielmodell. [Pondhouse](https://www.pondhouse-data.com/blog/muse-glimmer-1-5-local-128gb-benchmark) berichtet für deutsche Prosa bei Temperatur 0 unter Linux/Vulkan 14,4 Token/s ohne Drafter, 16,7 mit n_max 7 und 11,1 mit n_max 15. Die 44,8 Token/s stammen aus englischem Code. Andere Aufgaben, Laufzeiten und Messmethoden verhindern eine Rangfolge gegenüber unseren HIP-Läufen.
+
+## Anpassungen vor dem ersten Modellstart
+
+- Für diese begrenzte Serie wurde die SSD-Reserve auf Wunsch des Geräteinhabers von 21 auf 10 GiB gesenkt. Das Zielmodell liegt lokal vor, die zusätzliche Drafter-Datei belegt 1.883.980.192 Bytes. Bei höchstens 10 GiB freiem Speicherplatz wird abgebrochen. Freier RAM und verfügbarer Commit bleiben jeweils bei mindestens 10 GiB. Während des Serverbetriebs werden diese Werte alle drei Sekunden geprüft. Keine automatische Löschung.
+- Der Drafter ist Metas dflash-Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf mit SHA-256 f60ab6dee1087d830cea161e8b9aa0190fe4e1dd857a78caa892aa2664f461d2. Zielmodell und Drafter werden vor jedem Studienstart verifiziert.
+- Die Decode-Rate pro Arm wird aus den Server-Timings als 1000 × Summe predicted_n / Summe predicted_ms berechnet. Dadurch tragen lange Antworten proportional zur Messzeit bei. Auch bei abweichenden Antworten wird diese Rate gezeigt. Diese Zählweise ist nicht mit der historischen HIP-Rate gleichzusetzen.
+- Zum Vulkan-Original werden Aufgaben-ID, Position im Panel sowie erste abweichende Token- und Byteposition ab 1 berichtet. Auch abweichende Stopps, fehlende IDs und Kürzungen sperren die Zeitersparnis des betroffenen Arms im jeweiligen Panel. Abweichungen zur alten HIP-Referenz werden zusätzlich separat aufgeführt. Prosa und JSON bleiben getrennt. Es gibt keine hardwareübergreifenden Gewinnquoten.
+- Der 32-Token-Funktionstest umfasst eine Prosa- und eine JSON-Aufgabe je Arm. Er dient der Prüfung der Laufzeit und der Antworten. Abweichungen zur HIP-Historie werden dokumentiert. Die Entscheidung über Ausgabeidentität innerhalb von Vulkan erfolgt gegen die neue Referenz. Die Hauptserie hat ein Zeitlimit von 300 Minuten. Sie enthält alle fünf Arme auch bei negativen Befunden.
 
 ## Vorab festgelegter Ablauf
 
@@ -10,7 +18,7 @@ Die 24 Freitexte und zwei JSON-Aufgaben getrennt auswerten. Zuerst ein kurzer Fu
 
 ```sh
 python benchmark.py --server PATH_TO_LLAMA_SERVER --model TARGET_GGUF --draft DRAFT_GGUF --arms base ng12 ng3 df7 df15 --out ../smoke --smoke
-python benchmark.py --server PATH_TO_LLAMA_SERVER --model TARGET_GGUF --draft DRAFT_GGUF --arms base ng12 ng3 df7 df15 --out ../run
+python benchmark.py --server PATH_TO_LLAMA_SERVER --model TARGET_GGUF --draft DRAFT_GGUF --arms base ng12 ng3 df7 df15 --out ../run --minutes 300
 python summarize.py ../run
 ```
 
