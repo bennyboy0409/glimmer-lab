@@ -45,3 +45,8 @@ Das unabhängige Python-Programm bildet die rückwärts gerichtete Suche von [co
 | 4 / 8 | 187 / 846 | 251 / 1.103 |
 
 Zahlen zählen akzeptierbare Präfixe unter den Annahmen der Diagnose. Dieses Verfahren misst weder Hardwarezeit noch die Leistung eines DFlash-Drafters.
+
+
+## Nachtrag zum Folgetest
+
+Die obige Serie mit 130 Antworten lief mit 10 GiB RAM-Reserve. Für den späteren [Vier-Aufgaben-Vergleich](../results/layout/) wurde die RAM-Reserve auf Wunsch des Geräteinhabers auf 2 GiB gesenkt. Die SSD- und Commit-Grenzen blieben bei 10 GiB. Der ursprüngliche Code ist im [Stand vor der Hauptserie](https://github.com/bennyboy0409/glimmer-lab/tree/0a497f986b626073dccfe09ffa34b451963daac2) erhalten.

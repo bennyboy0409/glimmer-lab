@@ -1,0 +1,212 @@
+{
+  "TESTEN": {
+    "prompt": "<|begin_of_text|><|start|>system<|message|>You are an open source large language model trained by Meta Superintelligence Labs\n\nKnowledge cutoff: 2026-02-28.\n\nReasoning strength: 8.\n\nUse the appropriate recipient for each message:\n\n- \"self\": private reasoning and tool planning.\n- \"commentary\": user-visible intermediate updates while the assistant will continue working, including messages sent to the user before or between tool calls.\n- \"user\": messages that end the assistant turn, such as a completed response or clarification question that waits for the user's reply; do not use for pre-tool updates or partial responses.\n\n# Valid recipients: \"self\", \"commentary\", \"user\".<|eot|><|start|>user<|message|>The rows contain warehouse, item and quantity. Convert each row into a single JSON object with the keys \"sku\", \"units\", \"warehouse\" in that order. Use an integer for units. Output JSON Lines, preserve row order and give no explanation or code fences.\n\nWH70,SK4264,230\nWH63,SK4495,355\nWH51,SK4325,494\nWH87,SK9879,207\nWH32,SK5909,62\nWH73,SK7797,687\nWH91,SK4737,267\nWH70,SK9557,689\nWH49,SK3706,439\nWH66,SK6592,156\nWH42,SK6194,546\nWH26,SK4851,128\nWH12,SK5447,419\nWH31,SK6075,17\nWH36,SK9492,490\nWH41,SK1129,75<|eot|><|start|>assistant to=user<|message|>",
+    "answer": [
+      {
+        "sku": "SK4264",
+        "units": 230,
+        "warehouse": "WH70"
+      },
+      {
+        "sku": "SK4495",
+        "units": 355,
+        "warehouse": "WH63"
+      },
+      {
+        "sku": "SK4325",
+        "units": 494,
+        "warehouse": "WH51"
+      },
+      {
+        "sku": "SK9879",
+        "units": 207,
+        "warehouse": "WH87"
+      },
+      {
+        "sku": "SK5909",
+        "units": 62,
+        "warehouse": "WH32"
+      },
+      {
+        "sku": "SK7797",
+        "units": 687,
+        "warehouse": "WH73"
+      },
+      {
+        "sku": "SK4737",
+        "units": 267,
+        "warehouse": "WH91"
+      },
+      {
+        "sku": "SK9557",
+        "units": 689,
+        "warehouse": "WH70"
+      },
+      {
+        "sku": "SK3706",
+        "units": 439,
+        "warehouse": "WH49"
+      },
+      {
+        "sku": "SK6592",
+        "units": 156,
+        "warehouse": "WH66"
+      },
+      {
+        "sku": "SK6194",
+        "units": 546,
+        "warehouse": "WH42"
+      },
+      {
+        "sku": "SK4851",
+        "units": 128,
+        "warehouse": "WH26"
+      },
+      {
+        "sku": "SK5447",
+        "units": 419,
+        "warehouse": "WH12"
+      },
+      {
+        "sku": "SK6075",
+        "units": 17,
+        "warehouse": "WH31"
+      },
+      {
+        "sku": "SK9492",
+        "units": 490,
+        "warehouse": "WH36"
+      },
+      {
+        "sku": "SK1129",
+        "units": 75,
+        "warehouse": "WH41"
+      }
+    ]
+  },
+  "TESTDE": {
+    "prompt": "<|begin_of_text|><|start|>system<|message|>You are an open source large language model trained by Meta Superintelligence Labs\n\nKnowledge cutoff: 2026-02-28.\n\nReasoning strength: 8.\n\nUse the appropriate recipient for each message:\n\n- \"self\": private reasoning and tool planning.\n- \"commentary\": user-visible intermediate updates while the assistant will continue working, including messages sent to the user before or between tool calls.\n- \"user\": messages that end the assistant turn, such as a completed response or clarification question that waits for the user's reply; do not use for pre-tool updates or partial responses.\n\n# Valid recipients: \"self\", \"commentary\", \"user\".<|eot|><|start|>user<|message|>Die Eingabe enthält Stückzahl, Lager und Produktcode. Gib jeden Datensatz als eigene JSON-Zeile mit den Schlüsseln \"lager\", \"produkt\", \"anzahl\" in dieser Reihenfolge aus. Die Anzahl ist eine ganze Zahl. Behalte die Reihenfolge der Eingabezeilen bei. Keine Erklärung oder Codeblöcke.\n\n134\tWH18\tSK3248\n585\tWH52\tSK4767\n743\tWH76\tSK1855\n740\tWH52\tSK3482\n511\tWH78\tSK8260\n597\tWH44\tSK4999\n604\tWH51\tSK4315\n507\tWH30\tSK7564\n391\tWH62\tSK1045\n643\tWH61\tSK5881\n490\tWH20\tSK9112\n157\tWH61\tSK9811\n399\tWH47\tSK5973\n563\tWH34\tSK6178\n125\tWH41\tSK8845\n300\tWH79\tSK2416\n268\tWH24\tSK2109\n324\tWH91\tSK8814\n473\tWH64\tSK1445\n488\tWH84\tSK8189\n391\tWH24\tSK4388\n548\tWH62\tSK7637\n553\tWH93\tSK4367\n235\tWH45\tSK9863<|eot|><|start|>assistant to=user<|message|>",
+    "answer": [
+      {
+        "lager": "WH18",
+        "produkt": "SK3248",
+        "anzahl": 134
+      },
+      {
+        "lager": "WH52",
+        "produkt": "SK4767",
+        "anzahl": 585
+      },
+      {
+        "lager": "WH76",
+        "produkt": "SK1855",
+        "anzahl": 743
+      },
+      {
+        "lager": "WH52",
+        "produkt": "SK3482",
+        "anzahl": 740
+      },
+      {
+        "lager": "WH78",
+        "produkt": "SK8260",
+        "anzahl": 511
+      },
+      {
+        "lager": "WH44",
+        "produkt": "SK4999",
+        "anzahl": 597
+      },
+      {
+        "lager": "WH51",
+        "produkt": "SK4315",
+        "anzahl": 604
+      },
+      {
+        "lager": "WH30",
+        "produkt": "SK7564",
+        "anzahl": 507
+      },
+      {
+        "lager": "WH62",
+        "produkt": "SK1045",
+        "anzahl": 391
+      },
+      {
+        "lager": "WH61",
+        "produkt": "SK5881",
+        "anzahl": 643
+      },
+      {
+        "lager": "WH20",
+        "produkt": "SK9112",
+        "anzahl": 490
+      },
+      {
+        "lager": "WH61",
+        "produkt": "SK9811",
+        "anzahl": 157
+      },
+      {
+        "lager": "WH47",
+        "produkt": "SK5973",
+        "anzahl": 399
+      },
+      {
+        "lager": "WH34",
+        "produkt": "SK6178",
+        "anzahl": 563
+      },
+      {
+        "lager": "WH41",
+        "produkt": "SK8845",
+        "anzahl": 125
+      },
+      {
+        "lager": "WH79",
+        "produkt": "SK2416",
+        "anzahl": 300
+      },
+      {
+        "lager": "WH24",
+        "produkt": "SK2109",
+        "anzahl": 268
+      },
+      {
+        "lager": "WH91",
+        "produkt": "SK8814",
+        "anzahl": 324
+      },
+      {
+        "lager": "WH64",
+        "produkt": "SK1445",
+        "anzahl": 473
+      },
+      {
+        "lager": "WH84",
+        "produkt": "SK8189",
+        "anzahl": 488
+      },
+      {
+        "lager": "WH24",
+        "produkt": "SK4388",
+        "anzahl": 391
+      },
+      {
+        "lager": "WH62",
+        "produkt": "SK7637",
+        "anzahl": 548
+      },
+      {
+        "lager": "WH93",
+        "produkt": "SK4367",
+        "anzahl": 553
+      },
+      {
+        "lager": "WH45",
+        "produkt": "SK9863",
+        "anzahl": 235
+      }
+    ]
+  }
+}

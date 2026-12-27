@@ -14,6 +14,8 @@ ARMS = {
 BASE_SHA = '84af091514b304c0ca3aee7ab4dbb69e1ea83cc52e805ccb82e4a1b3c66b127c'
 DRAFT_SHA = 'f60ab6dee1087d830cea161e8b9aa0190fe4e1dd857a78caa892aa2664f461d2'
 SSD_MIN_GIB = 10
+RAM_MIN_GIB = 2
+COMMIT_MIN_GIB = 10
 def sha(p):
     h = hashlib.sha256()
     with p.open('rb') as f:
@@ -52,7 +54,7 @@ def resources(out):
 
 def check(out,deadline):
     s=resources(out)
-    if (out/'STOP').exists() or time.monotonic()>deadline or s['ssd']<=SSD_MIN_GIB or min(s.get('ram',100),s.get('commit',100))<10:
+    if (out/'STOP').exists() or time.monotonic()>deadline or s['ssd']<=SSD_MIN_GIB or s.get('ram',100)<RAM_MIN_GIB or s.get('commit',100)<COMMIT_MIN_GIB:
         raise RuntimeError(('stopped',s))
     return s
 
@@ -86,7 +88,7 @@ def run(args):
                   version=subprocess.check_output([args.server,'--version'],stderr=subprocess.STDOUT,timeout=20).decode(errors='replace'),
                   order=order,smoke=args.smoke,inputs=sha(DATA/'prompt_ids.json'))
     if args.draft and metadata['draft'] != DRAFT_SHA: raise ValueError('Draft GGUF mismatch')
-    metadata.update(ssd_min_gib=SSD_MIN_GIB, started=time.time(), runner=sha(Path(__file__)))
+    metadata.update(ssd_min_gib=SSD_MIN_GIB, ram_min_gib=RAM_MIN_GIB, commit_min_gib=COMMIT_MIN_GIB, started=time.time(), runner=sha(Path(__file__)))
     if args.resume:
         old=json.loads((out/'plan.json').read_text())
         if any(old[k]!=v for k,v in metadata.items() if k!='started'):

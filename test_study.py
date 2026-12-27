@@ -12,9 +12,9 @@ class Study(TestCase):
     def test_disk_reserve(self):
         with TemporaryDirectory() as tmp, patch('benchmark.resources') as resources:
             for disk in (20, 10.1):
-                resources.return_value=dict(ssd=disk,ram=12,commit=25)
+                resources.return_value=dict(ssd=disk,ram=2,commit=10)
                 self.assertEqual(check(Path(tmp),float('inf'))['ssd'],disk)
-            for disk,ram,commit in [(10,12,25),(9.9,12,25),(18,9.9,25),(18,12,9.9)]:
+            for disk,ram,commit in [(10,12,25),(9.9,12,25),(18,1.99,25),(18,12,9.9)]:
                 resources.return_value=dict(ssd=disk,ram=ram,commit=commit)
                 with self.assertRaises(RuntimeError):check(Path(tmp),float('inf'))
 

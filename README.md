@@ -8,6 +8,12 @@ This is an independent, AI-assisted learning project. I initiated the project, p
 
 [45-second film with separate German subtitles](media/Glimmer-Studie.mp4) · [Subtitles](media/Glimmer-Studie.srt) · [Technical notes in German](docs/Methode.md) · [V22 protocol](docs/V22-plan.md)
 
+## Latest follow-up · 27 December 2026
+
+[Single-file review with measurements](results/layout/REVIEW.md) · [Study, source and records](results/layout/) · [Project contributions](docs/Contributions.md)
+
+On four table-to-JSON-Lines tasks, the verified template took 19.58 s versus 138.42 s for its direct Vulkan baseline. DFlash-2 with 15 proposals took 43.48 s versus 140.22 s for its server baseline. All 20 outputs matched their respective references and passed row-level checks. These are narrow synthetic tasks with different interfaces. The template is rule-based. A separate three-text HIP pilot found no convincing improvement over V22.
+
 ## HIP results
 
 Windows · Radeon 8060S · Ryzen AI Max+ 395 · 128 GB · HIP · Muse Glimmer 1.5 30B INT4 Q4_K · greedy decoding. Each row compares the same inputs and weights. The two panels use different methods.

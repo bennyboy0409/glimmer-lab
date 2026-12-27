@@ -1,0 +1,678 @@
+{
+  "metadata": {
+    "general.architecture": "dflash",
+    "dflash.block_count": 5,
+    "dflash.context_length": 1048576,
+    "dflash.embedding_length": 6656,
+    "dflash.feed_forward_length": 19968,
+    "dflash.attention.head_count": 32,
+    "dflash.attention.head_count_kv": 8,
+    "dflash.attention.causal": false,
+    "dflash.rope.freq_base": 500000.0,
+    "dflash.attention.layer_norm_rms_epsilon": 9.999999747378752e-06,
+    "dflash.attention.key_length": 128,
+    "dflash.attention.value_length": 128,
+    "dflash.block_size": 16,
+    "dflash.conv_kernel_size": 2,
+    "dflash.conv_group_size": 16,
+    "dflash.selector_rank": 256,
+    "dflash.selector_top_k": 16,
+    "dflash.target_layers": [
+      2,
+      14,
+      26,
+      38,
+      50
+    ],
+    "dflash.attention.sliding_window": 2048,
+    "dflash.attention.sliding_window_pattern": [
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "tokenizer.ggml.tokens": {
+      "count": 202048
+    }
+  },
+  "tensors": {
+    "selector_hidden.weight": {
+      "shape": [
+        6656,
+        256
+      ],
+      "kind": 30,
+      "elements": 1703936
+    },
+    "selector_predecessor.weight": {
+      "shape": [
+        256,
+        202048
+      ],
+      "kind": 30,
+      "elements": 51724288
+    },
+    "selector_successor.weight": {
+      "shape": [
+        256,
+        202048
+      ],
+      "kind": 30,
+      "elements": 51724288
+    },
+    "fc.weight": {
+      "shape": [
+        33280,
+        6656
+      ],
+      "kind": 12,
+      "elements": 221511680
+    },
+    "enc.output_norm.weight": {
+      "shape": [
+        6656
+      ],
+      "kind": 0,
+      "elements": 6656
+    },
+    "blk.0.attn_conv_base": {
+      "shape": [
+        6656,
+        2,
+        2
+      ],
+      "kind": 0,
+      "elements": 26624
+    },
+    "blk.0.attn_conv_proj.weight": {
+      "shape": [
+        6656,
+        1664
+      ],
+      "kind": 30,
+      "elements": 11075584
+    },
+    "blk.0.attn_norm.weight": {
+      "shape": [
+        6656
+      ],
+      "kind": 0,
+      "elements": 6656
+    },
+    "blk.0.ffn_down.weight": {
+      "shape": [
+        19968,
+        6656
+      ],
+      "kind": 12,
+      "elements": 132907008
+    },
+    "blk.0.ffn_gate.weight": {
+      "shape": [
+        6656,
+        19968
+      ],
+      "kind": 12,
+      "elements": 132907008
+    },
+    "blk.0.ffn_up.weight": {
+      "shape": [
+        6656,
+        19968
+      ],
+      "kind": 12,
+      "elements": 132907008
+    },
+    "blk.0.ffn_conv_base": {
+      "shape": [
+        6656,
+        2,
+        2
+      ],
+      "kind": 0,
+      "elements": 26624
+    },
+    "blk.0.ffn_conv_proj.weight": {
+      "shape": [
+        6656,
+        1664
+      ],
+      "kind": 30,
+      "elements": 11075584
+    },
+    "blk.0.ffn_norm.weight": {
+      "shape": [
+        6656
+      ],
+      "kind": 0,
+      "elements": 6656
+    },
+    "blk.0.attn_k_norm.weight": {
+      "shape": [
+        128
+      ],
+      "kind": 0,
+      "elements": 128
+    },
+    "blk.0.attn_k.weight": {
+      "shape": [
+        6656,
+        1024
+      ],
+      "kind": 12,
+      "elements": 6815744
+    },
+    "blk.0.attn_output.weight": {
+      "shape": [
+        4096,
+        6656
+      ],
+      "kind": 12,
+      "elements": 27262976
+    },
+    "blk.0.attn_q_norm.weight": {
+      "shape": [
+        128
+      ],
+      "kind": 0,
+      "elements": 128
+    },
+    "blk.0.attn_q.weight": {
+      "shape": [
+        6656,
+        4096
+      ],
+      "kind": 12,
+      "elements": 27262976
+    },
+    "blk.0.attn_v.weight": {
+      "shape": [
+        6656,
+        1024
+      ],
+      "kind": 12,
+      "elements": 6815744
+    },
+    "blk.1.attn_conv_base": {
+      "shape": [
+        6656,
+        2,
+        2
+      ],
+      "kind": 0,
+      "elements": 26624
+    },
+    "blk.1.attn_conv_proj.weight": {
+      "shape": [
+        6656,
+        1664
+      ],
+      "kind": 30,
+      "elements": 11075584
+    },
+    "blk.1.attn_norm.weight": {
+      "shape": [
+        6656
+      ],
+      "kind": 0,
+      "elements": 6656
+    },
+    "blk.1.ffn_down.weight": {
+      "shape": [
+        19968,
+        6656
+      ],
+      "kind": 12,
+      "elements": 132907008
+    },
+    "blk.1.ffn_gate.weight": {
+      "shape": [
+        6656,
+        19968
+      ],
+      "kind": 12,
+      "elements": 132907008
+    },
+    "blk.1.ffn_up.weight": {
+      "shape": [
+        6656,
+        19968
+      ],
+      "kind": 12,
+      "elements": 132907008
+    },
+    "blk.1.ffn_conv_base": {
+      "shape": [
+        6656,
+        2,
+        2
+      ],
+      "kind": 0,
+      "elements": 26624
+    },
+    "blk.1.ffn_conv_proj.weight": {
+      "shape": [
+        6656,
+        1664
+      ],
+      "kind": 30,
+      "elements": 11075584
+    },
+    "blk.1.ffn_norm.weight": {
+      "shape": [
+        6656
+      ],
+      "kind": 0,
+      "elements": 6656
+    },
+    "blk.1.attn_k_norm.weight": {
+      "shape": [
+        128
+      ],
+      "kind": 0,
+      "elements": 128
+    },
+    "blk.1.attn_k.weight": {
+      "shape": [
+        6656,
+        1024
+      ],
+      "kind": 12,
+      "elements": 6815744
+    },
+    "blk.1.attn_output.weight": {
+      "shape": [
+        4096,
+        6656
+      ],
+      "kind": 12,
+      "elements": 27262976
+    },
+    "blk.1.attn_q_norm.weight": {
+      "shape": [
+        128
+      ],
+      "kind": 0,
+      "elements": 128
+    },
+    "blk.1.attn_q.weight": {
+      "shape": [
+        6656,
+        4096
+      ],
+      "kind": 12,
+      "elements": 27262976
+    },
+    "blk.1.attn_v.weight": {
+      "shape": [
+        6656,
+        1024
+      ],
+      "kind": 12,
+      "elements": 6815744
+    },
+    "blk.2.attn_conv_base": {
+      "shape": [
+        6656,
+        2,
+        2
+      ],
+      "kind": 0,
+      "elements": 26624
+    },
+    "blk.2.attn_conv_proj.weight": {
+      "shape": [
+        6656,
+        1664
+      ],
+      "kind": 30,
+      "elements": 11075584
+    },
+    "blk.2.attn_norm.weight": {
+      "shape": [
+        6656
+      ],
+      "kind": 0,
+      "elements": 6656
+    },
+    "blk.2.ffn_down.weight": {
+      "shape": [
+        19968,
+        6656
+      ],
+      "kind": 12,
+      "elements": 132907008
+    },
+    "blk.2.ffn_gate.weight": {
+      "shape": [
+        6656,
+        19968
+      ],
+      "kind": 12,
+      "elements": 132907008
+    },
+    "blk.2.ffn_up.weight": {
+      "shape": [
+        6656,
+        19968
+      ],
+      "kind": 12,
+      "elements": 132907008
+    },
+    "blk.2.ffn_conv_base": {
+      "shape": [
+        6656,
+        2,
+        2
+      ],
+      "kind": 0,
+      "elements": 26624
+    },
+    "blk.2.ffn_conv_proj.weight": {
+      "shape": [
+        6656,
+        1664
+      ],
+      "kind": 30,
+      "elements": 11075584
+    },
+    "blk.2.ffn_norm.weight": {
+      "shape": [
+        6656
+      ],
+      "kind": 0,
+      "elements": 6656
+    },
+    "blk.2.attn_k_norm.weight": {
+      "shape": [
+        128
+      ],
+      "kind": 0,
+      "elements": 128
+    },
+    "blk.2.attn_k.weight": {
+      "shape": [
+        6656,
+        1024
+      ],
+      "kind": 12,
+      "elements": 6815744
+    },
+    "blk.2.attn_output.weight": {
+      "shape": [
+        4096,
+        6656
+      ],
+      "kind": 12,
+      "elements": 27262976
+    },
+    "blk.2.attn_q_norm.weight": {
+      "shape": [
+        128
+      ],
+      "kind": 0,
+      "elements": 128
+    },
+    "blk.2.attn_q.weight": {
+      "shape": [
+        6656,
+        4096
+      ],
+      "kind": 12,
+      "elements": 27262976
+    },
+    "blk.2.attn_v.weight": {
+      "shape": [
+        6656,
+        1024
+      ],
+      "kind": 12,
+      "elements": 6815744
+    },
+    "blk.3.attn_conv_base": {
+      "shape": [
+        6656,
+        2,
+        2
+      ],
+      "kind": 0,
+      "elements": 26624
+    },
+    "blk.3.attn_conv_proj.weight": {
+      "shape": [
+        6656,
+        1664
+      ],
+      "kind": 30,
+      "elements": 11075584
+    },
+    "blk.3.attn_norm.weight": {
+      "shape": [
+        6656
+      ],
+      "kind": 0,
+      "elements": 6656
+    },
+    "blk.3.ffn_down.weight": {
+      "shape": [
+        19968,
+        6656
+      ],
+      "kind": 12,
+      "elements": 132907008
+    },
+    "blk.3.ffn_gate.weight": {
+      "shape": [
+        6656,
+        19968
+      ],
+      "kind": 12,
+      "elements": 132907008
+    },
+    "blk.3.ffn_up.weight": {
+      "shape": [
+        6656,
+        19968
+      ],
+      "kind": 12,
+      "elements": 132907008
+    },
+    "blk.3.ffn_conv_base": {
+      "shape": [
+        6656,
+        2,
+        2
+      ],
+      "kind": 0,
+      "elements": 26624
+    },
+    "blk.3.ffn_conv_proj.weight": {
+      "shape": [
+        6656,
+        1664
+      ],
+      "kind": 30,
+      "elements": 11075584
+    },
+    "blk.3.ffn_norm.weight": {
+      "shape": [
+        6656
+      ],
+      "kind": 0,
+      "elements": 6656
+    },
+    "blk.3.attn_k_norm.weight": {
+      "shape": [
+        128
+      ],
+      "kind": 0,
+      "elements": 128
+    },
+    "blk.3.attn_k.weight": {
+      "shape": [
+        6656,
+        1024
+      ],
+      "kind": 12,
+      "elements": 6815744
+    },
+    "blk.3.attn_output.weight": {
+      "shape": [
+        4096,
+        6656
+      ],
+      "kind": 12,
+      "elements": 27262976
+    },
+    "blk.3.attn_q_norm.weight": {
+      "shape": [
+        128
+      ],
+      "kind": 0,
+      "elements": 128
+    },
+    "blk.3.attn_q.weight": {
+      "shape": [
+        6656,
+        4096
+      ],
+      "kind": 12,
+      "elements": 27262976
+    },
+    "blk.3.attn_v.weight": {
+      "shape": [
+        6656,
+        1024
+      ],
+      "kind": 12,
+      "elements": 6815744
+    },
+    "blk.4.attn_conv_base": {
+      "shape": [
+        6656,
+        2,
+        2
+      ],
+      "kind": 0,
+      "elements": 26624
+    },
+    "blk.4.attn_conv_proj.weight": {
+      "shape": [
+        6656,
+        1664
+      ],
+      "kind": 30,
+      "elements": 11075584
+    },
+    "blk.4.attn_norm.weight": {
+      "shape": [
+        6656
+      ],
+      "kind": 0,
+      "elements": 6656
+    },
+    "blk.4.ffn_down.weight": {
+      "shape": [
+        19968,
+        6656
+      ],
+      "kind": 12,
+      "elements": 132907008
+    },
+    "blk.4.ffn_gate.weight": {
+      "shape": [
+        6656,
+        19968
+      ],
+      "kind": 12,
+      "elements": 132907008
+    },
+    "blk.4.ffn_up.weight": {
+      "shape": [
+        6656,
+        19968
+      ],
+      "kind": 12,
+      "elements": 132907008
+    },
+    "blk.4.ffn_conv_base": {
+      "shape": [
+        6656,
+        2,
+        2
+      ],
+      "kind": 0,
+      "elements": 26624
+    },
+    "blk.4.ffn_conv_proj.weight": {
+      "shape": [
+        6656,
+        1664
+      ],
+      "kind": 30,
+      "elements": 11075584
+    },
+    "blk.4.ffn_norm.weight": {
+      "shape": [
+        6656
+      ],
+      "kind": 0,
+      "elements": 6656
+    },
+    "blk.4.attn_k_norm.weight": {
+      "shape": [
+        128
+      ],
+      "kind": 0,
+      "elements": 128
+    },
+    "blk.4.attn_k.weight": {
+      "shape": [
+        6656,
+        1024
+      ],
+      "kind": 12,
+      "elements": 6815744
+    },
+    "blk.4.attn_output.weight": {
+      "shape": [
+        4096,
+        6656
+      ],
+      "kind": 12,
+      "elements": 27262976
+    },
+    "blk.4.attn_q_norm.weight": {
+      "shape": [
+        128
+      ],
+      "kind": 0,
+      "elements": 128
+    },
+    "blk.4.attn_q.weight": {
+      "shape": [
+        6656,
+        4096
+      ],
+      "kind": 12,
+      "elements": 27262976
+    },
+    "blk.4.attn_v.weight": {
+      "shape": [
+        6656,
+        1024
+      ],
+      "kind": 12,
+      "elements": 6815744
+    },
+    "output_norm.weight": {
+      "shape": [
+        6656
+      ],
+      "kind": 0,
+      "elements": 6656
+    }
+  },
+  "elements": 2772159744
+}
