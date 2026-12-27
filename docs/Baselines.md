@@ -1,5 +1,7 @@
 # Externer Vergleich auf denselben Aufgaben
 
+**Abgeschlossen am 27.12.2026.** [Alle fünf Arme, Abweichungen und Messdaten](../results/vulkan/). Der folgende Plan dokumentiert den Stand vor der Messung. Die Präzisierung nach dem Smoke-Test legt die abschließende Decode-Metrik fest.
+
 **Stand vor dem ersten GPU-Lauf.** Die bisherigen Messungen liefen unter HIP. Für den neuen Vergleich liegt lokal die Vulkan-Version von llama-server aus LM Studio 2.89.0 (b4db4eb) vor. Der Server meldete eine Radeon 8060S und unterstützt die benötigten Optionen. Der erste Ressourcentest stoppte vor dem Laden des Modells. Der folgende Plan beschreibt den neuen Versuch.
 
 [Meta](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B-GGUF/tree/main) liefert einen eigenen DFlash-2-Drafter für das Zielmodell. [Pondhouse](https://www.pondhouse-data.com/blog/muse-glimmer-1-5-local-128gb-benchmark) berichtet für deutsche Prosa bei Temperatur 0 unter Linux/Vulkan 14,4 Token/s ohne Drafter, 16,7 mit n_max 7 und 11,1 mit n_max 15. Die 44,8 Token/s stammen aus englischem Code. Andere Aufgaben, Laufzeiten und Messmethoden verhindern eine Rangfolge gegenüber unseren HIP-Läufen.

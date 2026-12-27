@@ -1,0 +1,1668 @@
+{
+  "regular": {
+    "base": {
+      "count": 20,
+      "wall_seconds": 743.5535249001696,
+      "predicted_n": 9983,
+      "predicted_ms": 725262.678,
+      "server_decode_tps": 13.737091818200524,
+      "count_over_time_tps": 13.764668033834772,
+      "differences": 0,
+      "positions": [],
+      "hip_mismatch_ids": [
+        "V22R01",
+        "V22R02",
+        "V22R03",
+        "V22R04",
+        "V22R06",
+        "V22R08",
+        "V22R09",
+        "V22R10",
+        "V22R11",
+        "V22R12",
+        "V22R13",
+        "V22R14",
+        "V22R15",
+        "V22R18",
+        "V22R19",
+        "V22R20",
+        "V22R21",
+        "V22R22",
+        "V22R23",
+        "V22R24"
+      ],
+      "saved_pct": 0.0
+    },
+    "ng12": {
+      "count": 20,
+      "wall_seconds": 722.9027931999299,
+      "predicted_n": 10073,
+      "predicted_ms": 703955.917,
+      "server_decode_tps": 14.28072377435532,
+      "count_over_time_tps": 14.309134644293358,
+      "differences": 3,
+      "positions": [
+        {
+          "id": "V22R06",
+          "panel_position": 5,
+          "first_token": 50,
+          "first_byte": 210,
+          "different_stop": false,
+          "truncated": false,
+          "missing_ids": false
+        },
+        {
+          "id": "V22R14",
+          "panel_position": 12,
+          "first_token": 139,
+          "first_byte": 512,
+          "different_stop": false,
+          "truncated": false,
+          "missing_ids": false
+        },
+        {
+          "id": "V22R15",
+          "panel_position": 13,
+          "first_token": 96,
+          "first_byte": 393,
+          "different_stop": false,
+          "truncated": false,
+          "missing_ids": false
+        }
+      ],
+      "hip_mismatch_ids": [
+        "V22R01",
+        "V22R02",
+        "V22R03",
+        "V22R04",
+        "V22R06",
+        "V22R08",
+        "V22R09",
+        "V22R10",
+        "V22R11",
+        "V22R12",
+        "V22R13",
+        "V22R14",
+        "V22R15",
+        "V22R18",
+        "V22R19",
+        "V22R20",
+        "V22R21",
+        "V22R22",
+        "V22R23",
+        "V22R24"
+      ],
+      "saved_pct": null
+    },
+    "ng3": {
+      "count": 20,
+      "wall_seconds": 661.1636536000296,
+      "predicted_n": 8935,
+      "predicted_ms": 643221.461,
+      "server_decode_tps": 13.85992312218575,
+      "count_over_time_tps": 13.891016612084092,
+      "differences": 20,
+      "positions": [
+        {
+          "id": "V22R01",
+          "panel_position": 1,
+          "first_token": 19,
+          "first_byte": 73,
+          "different_stop": true,
+          "truncated": false,
+          "missing_ids": false
+        },
+        {
+          "id": "V22R02",
+          "panel_position": 2,
+          "first_token": 164,
+          "first_byte": 739,
+          "different_stop": false,
+          "truncated": false,
+          "missing_ids": false
+        },
+        {
+          "id": "V22R03",
+          "panel_position": 3,
+          "first_token": 49,
+          "first_byte": 173,
+          "different_stop": false,
+          "truncated": false,
+          "missing_ids": false
+        },
+        {
+          "id": "V22R04",
+          "panel_position": 4,
+          "first_token": 268,
+          "first_byte": 1257,
+          "different_stop": false,
+          "truncated": false,
+          "missing_ids": false
+        },
+        {
+          "id": "V22R06",
+          "panel_position": 5,
+          "first_token": 252,
+          "first_byte": 1077,
+          "different_stop": false,
+          "truncated": false,
+          "missing_ids": false
+        },
+        {
+          "id": "V22R08",
+          "panel_position": 6,
+          "first_token": 157,
+          "first_byte": 692,
+          "different_stop": false,
+          "truncated": false,
+          "missing_ids": false
+        },
+        {
+          "id": "V22R09",
+          "panel_position": 7,
+          "first_token": 122,
+          "first_byte": 538,
+          "different_stop": false,
+          "truncated": false,
+          "missing_ids": false
+        },
+        {
+          "id": "V22R10",
+          "panel_position": 8,
+          "first_token": 102,
+          "first_byte": 412,
+          "different_stop": false,
+          "truncated": false,
+          "missing_ids": false
+        },
+        {
+          "id": "V22R11",
+          "panel_position": 9,
+          "first_token": 79,
+          "first_byte": 367,
+          "different_stop": false,
+          "truncated": false,
+          "missing_ids": false
+        },
+        {
+          "id": "V22R12",
+          "panel_position": 10,
+          "first_token": 18,
+          "first_byte": 54,
+          "different_stop": false,
+          "truncated": false,
+          "missing_ids": false
+        },
+        {
+          "id": "V22R13",
+          "panel_position": 11,
+          "first_token": 72,
+          "first_byte": 328,
+          "different_stop": false,
+          "truncated": false,
+          "missing_ids": false
+        },
+        {
+          "id": "V22R14",
+          "panel_position": 12,
+          "first_token": 112,
+          "first_byte": 423,
+          "different_stop": false,
+          "truncated": false,
+          "missing_ids": false
+        },
+        {
+          "id": "V22R15",
+          "panel_position": 13,
+          "first_token": 14,
+          "first_byte": 49,
+          "different_stop": false,
+          "truncated": false,
+          "missing_ids": false
+        },
+        {
+          "id": "V22R18",
+          "panel_position": 14,
+          "first_token": 317,
+          "first_byte": 1262,
+          "different_stop": false,
+          "truncated": false,
+          "missing_ids": false
+        },
+        {
+          "id": "V22R19",
+          "panel_position": 15,
+          "first_token": 39,
+          "first_byte": 158,
+          "different_stop": false,
+          "truncated": false,
+          "missing_ids": false
+        },
+        {
+          "id": "V22R20",
+          "panel_position": 16,
+          "first_token": 136,
+          "first_byte": 697,
+          "different_stop": false,
+          "truncated": false,
+          "missing_ids": false
+        },
+        {
+          "id": "V22R21",
+          "panel_position": 17,
+          "first_token": 329,
+          "first_byte": 1161,
+          "different_stop": false,
+          "truncated": false,
+          "missing_ids": false
+        },
+        {
+          "id": "V22R22",
+          "panel_position": 18,
+          "first_token": 178,
+          "first_byte": 930,
+          "different_stop": false,
+          "truncated": false,
+          "missing_ids": false
+        },
+        {
+          "id": "V22R23",
+          "panel_position": 19,
+          "first_token": 325,
+          "first_byte": 1131,
+          "different_stop": false,
+          "truncated": false,
+          "missing_ids": false
+        },
+        {
+          "id": "V22R24",
+          "panel_position": 20,
+          "first_token": 40,
+          "first_byte": 161,
+          "different_stop": false,
+          "truncated": false,
+          "missing_ids": false
+        }
+      ],
+      "hip_mismatch_ids": [
+        "V22R01",
+        "V22R02",
+        "V22R03",
+        "V22R04",
+        "V22R06",
+        "V22R08",
+        "V22R09",
+        "V22R10",
+        "V22R11",
+        "V22R12",
+        "V22R13",
+        "V22R14",
+        "V22R15",
+        "V22R18",
+        "V22R19",
+        "V22R20",
+        "V22R21",
+        "V22R22",
+        "V22R23",
+        "V22R24"
+      ],
+      "saved_pct": null
+    },
+    "df7": {
+      "count": 20,
+      "wall_seconds": 819.1027014000574,
+      "predicted_n": 9697,
+      "predicted_ms": 799614.994,
+      "server_decode_tps": 12.102074213981036,
+      "count_over_time_tps": 12.127086251211542,
+      "differences": 20,
+      "positions": [
+        {
+          "id": "V22R01",
+          "panel_position": 1,
+          "first_token": 19,
+          "first_byte": 73,
+          "different_stop": true,
+          "truncated": false,
+          "missing_ids": false
+        },
+        {
+          "id": "V22R02",
+          "panel_position": 2,
+          "first_token": 168,
+          "first_byte": 751,
+          "different_stop": false,
+          "truncated": false,
+          "missing_ids": false
+        },
+        {
+          "id": "V22R03",
+          "panel_position": 3,
+          "first_token": 7,
+          "first_byte": 22,
+          "different_stop": false,
+          "truncated": false,
+          "missing_ids": false
+        },
+        {
+          "id": "V22R04",
+          "panel_position": 4,
+          "first_token": 88,
+          "first_byte": 397,
+          "different_stop": false,
+          "truncated": false,
+          "missing_ids": false
+        },
+        {
+          "id": "V22R06",
+          "panel_position": 5,
+          "first_token": 50,
+          "first_byte": 210,
+          "different_stop": false,
+          "truncated": false,
+          "missing_ids": false
+        },
+        {
+          "id": "V22R08",
+          "panel_position": 6,
+          "first_token": 108,
+          "first_byte": 484,
+          "different_stop": false,
+          "truncated": false,
+          "missing_ids": false
+        },
+        {
+          "id": "V22R09",
+          "panel_position": 7,
+          "first_token": 53,
+          "first_byte": 249,
+          "different_stop": false,
+          "truncated": false,
+          "missing_ids": false
+        },
+        {
+          "id": "V22R10",
+          "panel_position": 8,
+          "first_token": 182,
+          "first_byte": 731,
+          "different_stop": false,
+          "truncated": false,
+          "missing_ids": false
+        },
+        {
+          "id": "V22R11",
+          "panel_position": 9,
+          "first_token": 36,
+          "first_byte": 165,
+          "different_stop": false,
+          "truncated": false,
+          "missing_ids": false
+        },
+        {
+          "id": "V22R12",
+          "panel_position": 10,
+          "first_token": 65,
+          "first_byte": 236,
+          "different_stop": false,
+          "truncated": false,
+          "missing_ids": false
+        },
+        {
+          "id": "V22R13",
+          "panel_position": 11,
+          "first_token": 129,
+          "first_byte": 578,
+          "different_stop": false,
+          "truncated": false,
+          "missing_ids": false
+        },
+        {
+          "id": "V22R14",
+          "panel_position": 12,
+          "first_token": 112,
+          "first_byte": 423,
+          "different_stop": false,
+          "truncated": false,
+          "missing_ids": false
+        },
+        {
+          "id": "V22R15",
+          "panel_position": 13,
+          "first_token": 93,
+          "first_byte": 383,
+          "different_stop": false,
+          "truncated": false,
+          "missing_ids": false
+        },
+        {
+          "id": "V22R18",
+          "panel_position": 14,
+          "first_token": 13,
+          "first_byte": 52,
+          "different_stop": false,
+          "truncated": false,
+          "missing_ids": false
+        },
+        {
+          "id": "V22R19",
+          "panel_position": 15,
+          "first_token": 29,
+          "first_byte": 124,
+          "different_stop": false,
+          "truncated": false,
+          "missing_ids": false
+        },
+        {
+          "id": "V22R20",
+          "panel_position": 16,
+          "first_token": 180,
+          "first_byte": 919,
+          "different_stop": false,
+          "truncated": false,
+          "missing_ids": false
+        },
+        {
+          "id": "V22R21",
+          "panel_position": 17,
+          "first_token": 127,
+          "first_byte": 445,
+          "different_stop": false,
+          "truncated": false,
+          "missing_ids": false
+        },
+        {
+          "id": "V22R22",
+          "panel_position": 18,
+          "first_token": 130,
+          "first_byte": 678,
+          "different_stop": false,
+          "truncated": false,
+          "missing_ids": false
+        },
+        {
+          "id": "V22R23",
+          "panel_position": 19,
+          "first_token": 96,
+          "first_byte": 332,
+          "different_stop": false,
+          "truncated": false,
+          "missing_ids": false
+        },
+        {
+          "id": "V22R24",
+          "panel_position": 20,
+          "first_token": 40,
+          "first_byte": 161,
+          "different_stop": false,
+          "truncated": false,
+          "missing_ids": false
+        }
+      ],
+      "hip_mismatch_ids": [
+        "V22R01",
+        "V22R02",
+        "V22R03",
+        "V22R04",
+        "V22R06",
+        "V22R08",
+        "V22R09",
+        "V22R10",
+        "V22R11",
+        "V22R12",
+        "V22R13",
+        "V22R14",
+        "V22R15",
+        "V22R18",
+        "V22R19",
+        "V22R20",
+        "V22R21",
+        "V22R22",
+        "V22R23",
+        "V22R24"
+      ],
+      "saved_pct": null
+    },
+    "df15": {
+      "count": 20,
+      "wall_seconds": 1711.846766099974,
+      "predicted_n": 9792,
+      "predicted_ms": 1692983.479,
+      "server_decode_tps": 5.772058688825515,
+      "count_over_time_tps": 5.783872153190693,
+      "differences": 20,
+      "positions": [
+        {
+          "id": "V22R01",
+          "panel_position": 1,
+          "first_token": 33,
+          "first_byte": 131,
+          "different_stop": false,
+          "truncated": false,
+          "missing_ids": false
+        },
+        {
+          "id": "V22R02",
+          "panel_position": 2,
+          "first_token": 36,
+          "first_byte": 155,
+          "different_stop": false,
+          "truncated": false,
+          "missing_ids": false
+        },
+        {
+          "id": "V22R03",
+          "panel_position": 3,
+          "first_token": 116,
+          "first_byte": 413,
+          "different_stop": false,
+          "truncated": false,
+          "missing_ids": false
+        },
+        {
+          "id": "V22R04",
+          "panel_position": 4,
+          "first_token": 244,
+          "first_byte": 1150,
+          "different_stop": false,
+          "truncated": false,
+          "missing_ids": false
+        },
+        {
+          "id": "V22R06",
+          "panel_position": 5,
+          "first_token": 50,
+          "first_byte": 210,
+          "different_stop": false,
+          "truncated": false,
+          "missing_ids": false
+        },
+        {
+          "id": "V22R08",
+          "panel_position": 6,
+          "first_token": 61,
+          "first_byte": 252,
+          "different_stop": false,
+          "truncated": false,
+          "missing_ids": false
+        },
+        {
+          "id": "V22R09",
+          "panel_position": 7,
+          "first_token": 53,
+          "first_byte": 249,
+          "different_stop": false,
+          "truncated": false,
+          "missing_ids": false
+        },
+        {
+          "id": "V22R10",
+          "panel_position": 8,
+          "first_token": 51,
+          "first_byte": 202,
+          "different_stop": false,
+          "truncated": false,
+          "missing_ids": false
+        },
+        {
+          "id": "V22R11",
+          "panel_position": 9,
+          "first_token": 79,
+          "first_byte": 367,
+          "different_stop": false,
+          "truncated": false,
+          "missing_ids": false
+        },
+        {
+          "id": "V22R12",
+          "panel_position": 10,
+          "first_token": 18,
+          "first_byte": 54,
+          "different_stop": false,
+          "truncated": false,
+          "missing_ids": false
+        },
+        {
+          "id": "V22R13",
+          "panel_position": 11,
+          "first_token": 159,
+          "first_byte": 701,
+          "different_stop": false,
+          "truncated": false,
+          "missing_ids": false
+        },
+        {
+          "id": "V22R14",
+          "panel_position": 12,
+          "first_token": 112,
+          "first_byte": 423,
+          "different_stop": false,
+          "truncated": false,
+          "missing_ids": false
+        },
+        {
+          "id": "V22R15",
+          "panel_position": 13,
+          "first_token": 93,
+          "first_byte": 383,
+          "different_stop": false,
+          "truncated": false,
+          "missing_ids": false
+        },
+        {
+          "id": "V22R18",
+          "panel_position": 14,
+          "first_token": 13,
+          "first_byte": 52,
+          "different_stop": false,
+          "truncated": false,
+          "missing_ids": false
+        },
+        {
+          "id": "V22R19",
+          "panel_position": 15,
+          "first_token": 29,
+          "first_byte": 124,
+          "different_stop": false,
+          "truncated": false,
+          "missing_ids": false
+        },
+        {
+          "id": "V22R20",
+          "panel_position": 16,
+          "first_token": 13,
+          "first_byte": 63,
+          "different_stop": false,
+          "truncated": false,
+          "missing_ids": false
+        },
+        {
+          "id": "V22R21",
+          "panel_position": 17,
+          "first_token": 14,
+          "first_byte": 41,
+          "different_stop": false,
+          "truncated": false,
+          "missing_ids": false
+        },
+        {
+          "id": "V22R22",
+          "panel_position": 18,
+          "first_token": 130,
+          "first_byte": 678,
+          "different_stop": false,
+          "truncated": false,
+          "missing_ids": false
+        },
+        {
+          "id": "V22R23",
+          "panel_position": 19,
+          "first_token": 219,
+          "first_byte": 743,
+          "different_stop": false,
+          "truncated": false,
+          "missing_ids": false
+        },
+        {
+          "id": "V22R24",
+          "panel_position": 20,
+          "first_token": 34,
+          "first_byte": 135,
+          "different_stop": false,
+          "truncated": false,
+          "missing_ids": false
+        }
+      ],
+      "hip_mismatch_ids": [
+        "V22R01",
+        "V22R02",
+        "V22R03",
+        "V22R04",
+        "V22R06",
+        "V22R08",
+        "V22R09",
+        "V22R10",
+        "V22R11",
+        "V22R12",
+        "V22R13",
+        "V22R14",
+        "V22R15",
+        "V22R18",
+        "V22R19",
+        "V22R20",
+        "V22R21",
+        "V22R22",
+        "V22R23",
+        "V22R24"
+      ],
+      "saved_pct": null
+    }
+  },
+  "all prose": {
+    "base": {
+      "count": 24,
+      "wall_seconds": 877.9591015001643,
+      "predicted_n": 11789,
+      "predicted_ms": 855750.999,
+      "server_decode_tps": 13.748158066713517,
+      "count_over_time_tps": 13.776203608031079,
+      "differences": 0,
+      "positions": [],
+      "hip_mismatch_ids": [
+        "V22R01",
+        "V22R02",
+        "V22R03",
+        "V22R04",
+        "V22R05",
+        "V22R06",
+        "V22R07",
+        "V22R08",
+        "V22R09",
+        "V22R10",
+        "V22R11",
+        "V22R12",
+        "V22R13",
+        "V22R14",
+        "V22R15",
+        "V22R16",
+        "V22R17",
+        "V22R18",
+        "V22R19",
+        "V22R20",
+        "V22R21",
+        "V22R22",
+        "V22R23",
+        "V22R24"
+      ],
+      "saved_pct": 0.0
+    },
+    "ng12": {
+      "count": 24,
+      "wall_seconds": 857.718983199913,
+      "predicted_n": 11879,
+      "predicted_ms": 834885.851,
+      "server_decode_tps": 14.199545944874325,
+      "count_over_time_tps": 14.228292389638305,
+      "differences": 3,
+      "positions": [
+        {
+          "id": "V22R06",
+          "panel_position": 6,
+          "first_token": 50,
+          "first_byte": 210,
+          "different_stop": false,
+          "truncated": false,
+          "missing_ids": false
+        },
+        {
+          "id": "V22R14",
+          "panel_position": 14,
+          "first_token": 139,
+          "first_byte": 512,
+          "different_stop": false,
+          "truncated": false,
+          "missing_ids": false
+        },
+        {
+          "id": "V22R15",
+          "panel_position": 15,
+          "first_token": 96,
+          "first_byte": 393,
+          "different_stop": false,
+          "truncated": false,
+          "missing_ids": false
+        }
+      ],
+      "hip_mismatch_ids": [
+        "V22R01",
+        "V22R02",
+        "V22R03",
+        "V22R04",
+        "V22R05",
+        "V22R06",
+        "V22R07",
+        "V22R08",
+        "V22R09",
+        "V22R10",
+        "V22R11",
+        "V22R12",
+        "V22R13",
+        "V22R14",
+        "V22R15",
+        "V22R16",
+        "V22R17",
+        "V22R18",
+        "V22R19",
+        "V22R20",
+        "V22R21",
+        "V22R22",
+        "V22R23",
+        "V22R24"
+      ],
+      "saved_pct": null
+    },
+    "ng3": {
+      "count": 24,
+      "wall_seconds": 807.9400269000907,
+      "predicted_n": 10917,
+      "predicted_ms": 786060.117,
+      "server_decode_tps": 13.857718722040188,
+      "count_over_time_tps": 13.888250737952147,
+      "differences": 24,
+      "positions": [
+        {
+          "id": "V22R01",
+          "panel_position": 1,
+          "first_token": 19,
+          "first_byte": 73,
+          "different_stop": true,
+          "truncated": false,
+          "missing_ids": false
+        },
+        {
+          "id": "V22R02",
+          "panel_position": 2,
+          "first_token": 164,
+          "first_byte": 739,
+          "different_stop": false,
+          "truncated": false,
+          "missing_ids": false
+        },
+        {
+          "id": "V22R03",
+          "panel_position": 3,
+          "first_token": 49,
+          "first_byte": 173,
+          "different_stop": false,
+          "truncated": false,
+          "missing_ids": false
+        },
+        {
+          "id": "V22R04",
+          "panel_position": 4,
+          "first_token": 268,
+          "first_byte": 1257,
+          "different_stop": false,
+          "truncated": false,
+          "missing_ids": false
+        },
+        {
+          "id": "V22R05",
+          "panel_position": 5,
+          "first_token": 206,
+          "first_byte": 644,
+          "different_stop": false,
+          "truncated": false,
+          "missing_ids": false
+        },
+        {
+          "id": "V22R06",
+          "panel_position": 6,
+          "first_token": 252,
+          "first_byte": 1077,
+          "different_stop": false,
+          "truncated": false,
+          "missing_ids": false
+        },
+        {
+          "id": "V22R07",
+          "panel_position": 7,
+          "first_token": 112,
+          "first_byte": 397,
+          "different_stop": false,
+          "truncated": false,
+          "missing_ids": false
+        },
+        {
+          "id": "V22R08",
+          "panel_position": 8,
+          "first_token": 157,
+          "first_byte": 692,
+          "different_stop": false,
+          "truncated": false,
+          "missing_ids": false
+        },
+        {
+          "id": "V22R09",
+          "panel_position": 9,
+          "first_token": 122,
+          "first_byte": 538,
+          "different_stop": false,
+          "truncated": false,
+          "missing_ids": false
+        },
+        {
+          "id": "V22R10",
+          "panel_position": 10,
+          "first_token": 102,
+          "first_byte": 412,
+          "different_stop": false,
+          "truncated": false,
+          "missing_ids": false
+        },
+        {
+          "id": "V22R11",
+          "panel_position": 11,
+          "first_token": 79,
+          "first_byte": 367,
+          "different_stop": false,
+          "truncated": false,
+          "missing_ids": false
+        },
+        {
+          "id": "V22R12",
+          "panel_position": 12,
+          "first_token": 18,
+          "first_byte": 54,
+          "different_stop": false,
+          "truncated": false,
+          "missing_ids": false
+        },
+        {
+          "id": "V22R13",
+          "panel_position": 13,
+          "first_token": 72,
+          "first_byte": 328,
+          "different_stop": false,
+          "truncated": false,
+          "missing_ids": false
+        },
+        {
+          "id": "V22R14",
+          "panel_position": 14,
+          "first_token": 112,
+          "first_byte": 423,
+          "different_stop": false,
+          "truncated": false,
+          "missing_ids": false
+        },
+        {
+          "id": "V22R15",
+          "panel_position": 15,
+          "first_token": 14,
+          "first_byte": 49,
+          "different_stop": false,
+          "truncated": false,
+          "missing_ids": false
+        },
+        {
+          "id": "V22R16",
+          "panel_position": 16,
+          "first_token": 64,
+          "first_byte": 219,
+          "different_stop": false,
+          "truncated": false,
+          "missing_ids": false
+        },
+        {
+          "id": "V22R17",
+          "panel_position": 17,
+          "first_token": 39,
+          "first_byte": 159,
+          "different_stop": false,
+          "truncated": false,
+          "missing_ids": false
+        },
+        {
+          "id": "V22R18",
+          "panel_position": 18,
+          "first_token": 317,
+          "first_byte": 1262,
+          "different_stop": false,
+          "truncated": false,
+          "missing_ids": false
+        },
+        {
+          "id": "V22R19",
+          "panel_position": 19,
+          "first_token": 39,
+          "first_byte": 158,
+          "different_stop": false,
+          "truncated": false,
+          "missing_ids": false
+        },
+        {
+          "id": "V22R20",
+          "panel_position": 20,
+          "first_token": 136,
+          "first_byte": 697,
+          "different_stop": false,
+          "truncated": false,
+          "missing_ids": false
+        },
+        {
+          "id": "V22R21",
+          "panel_position": 21,
+          "first_token": 329,
+          "first_byte": 1161,
+          "different_stop": false,
+          "truncated": false,
+          "missing_ids": false
+        },
+        {
+          "id": "V22R22",
+          "panel_position": 22,
+          "first_token": 178,
+          "first_byte": 930,
+          "different_stop": false,
+          "truncated": false,
+          "missing_ids": false
+        },
+        {
+          "id": "V22R23",
+          "panel_position": 23,
+          "first_token": 325,
+          "first_byte": 1131,
+          "different_stop": false,
+          "truncated": false,
+          "missing_ids": false
+        },
+        {
+          "id": "V22R24",
+          "panel_position": 24,
+          "first_token": 40,
+          "first_byte": 161,
+          "different_stop": false,
+          "truncated": false,
+          "missing_ids": false
+        }
+      ],
+      "hip_mismatch_ids": [
+        "V22R01",
+        "V22R02",
+        "V22R03",
+        "V22R04",
+        "V22R05",
+        "V22R06",
+        "V22R07",
+        "V22R08",
+        "V22R09",
+        "V22R10",
+        "V22R11",
+        "V22R12",
+        "V22R13",
+        "V22R14",
+        "V22R15",
+        "V22R16",
+        "V22R17",
+        "V22R18",
+        "V22R19",
+        "V22R20",
+        "V22R21",
+        "V22R22",
+        "V22R23",
+        "V22R24"
+      ],
+      "saved_pct": null
+    },
+    "df7": {
+      "count": 24,
+      "wall_seconds": 1037.611275500094,
+      "predicted_n": 12049,
+      "predicted_ms": 1014051.559,
+      "server_decode_tps": 11.858371394703413,
+      "count_over_time_tps": 11.882038830335253,
+      "differences": 24,
+      "positions": [
+        {
+          "id": "V22R01",
+          "panel_position": 1,
+          "first_token": 19,
+          "first_byte": 73,
+          "different_stop": true,
+          "truncated": false,
+          "missing_ids": false
+        },
+        {
+          "id": "V22R02",
+          "panel_position": 2,
+          "first_token": 168,
+          "first_byte": 751,
+          "different_stop": false,
+          "truncated": false,
+          "missing_ids": false
+        },
+        {
+          "id": "V22R03",
+          "panel_position": 3,
+          "first_token": 7,
+          "first_byte": 22,
+          "different_stop": false,
+          "truncated": false,
+          "missing_ids": false
+        },
+        {
+          "id": "V22R04",
+          "panel_position": 4,
+          "first_token": 88,
+          "first_byte": 397,
+          "different_stop": false,
+          "truncated": false,
+          "missing_ids": false
+        },
+        {
+          "id": "V22R05",
+          "panel_position": 5,
+          "first_token": 147,
+          "first_byte": 448,
+          "different_stop": true,
+          "truncated": false,
+          "missing_ids": false
+        },
+        {
+          "id": "V22R06",
+          "panel_position": 6,
+          "first_token": 50,
+          "first_byte": 210,
+          "different_stop": false,
+          "truncated": false,
+          "missing_ids": false
+        },
+        {
+          "id": "V22R07",
+          "panel_position": 7,
+          "first_token": 51,
+          "first_byte": 166,
+          "different_stop": false,
+          "truncated": false,
+          "missing_ids": false
+        },
+        {
+          "id": "V22R08",
+          "panel_position": 8,
+          "first_token": 108,
+          "first_byte": 484,
+          "different_stop": false,
+          "truncated": false,
+          "missing_ids": false
+        },
+        {
+          "id": "V22R09",
+          "panel_position": 9,
+          "first_token": 53,
+          "first_byte": 249,
+          "different_stop": false,
+          "truncated": false,
+          "missing_ids": false
+        },
+        {
+          "id": "V22R10",
+          "panel_position": 10,
+          "first_token": 182,
+          "first_byte": 731,
+          "different_stop": false,
+          "truncated": false,
+          "missing_ids": false
+        },
+        {
+          "id": "V22R11",
+          "panel_position": 11,
+          "first_token": 36,
+          "first_byte": 165,
+          "different_stop": false,
+          "truncated": false,
+          "missing_ids": false
+        },
+        {
+          "id": "V22R12",
+          "panel_position": 12,
+          "first_token": 65,
+          "first_byte": 236,
+          "different_stop": false,
+          "truncated": false,
+          "missing_ids": false
+        },
+        {
+          "id": "V22R13",
+          "panel_position": 13,
+          "first_token": 129,
+          "first_byte": 578,
+          "different_stop": false,
+          "truncated": false,
+          "missing_ids": false
+        },
+        {
+          "id": "V22R14",
+          "panel_position": 14,
+          "first_token": 112,
+          "first_byte": 423,
+          "different_stop": false,
+          "truncated": false,
+          "missing_ids": false
+        },
+        {
+          "id": "V22R15",
+          "panel_position": 15,
+          "first_token": 93,
+          "first_byte": 383,
+          "different_stop": false,
+          "truncated": false,
+          "missing_ids": false
+        },
+        {
+          "id": "V22R16",
+          "panel_position": 16,
+          "first_token": 64,
+          "first_byte": 219,
+          "different_stop": false,
+          "truncated": false,
+          "missing_ids": false
+        },
+        {
+          "id": "V22R17",
+          "panel_position": 17,
+          "first_token": 39,
+          "first_byte": 159,
+          "different_stop": false,
+          "truncated": false,
+          "missing_ids": false
+        },
+        {
+          "id": "V22R18",
+          "panel_position": 18,
+          "first_token": 13,
+          "first_byte": 52,
+          "different_stop": false,
+          "truncated": false,
+          "missing_ids": false
+        },
+        {
+          "id": "V22R19",
+          "panel_position": 19,
+          "first_token": 29,
+          "first_byte": 124,
+          "different_stop": false,
+          "truncated": false,
+          "missing_ids": false
+        },
+        {
+          "id": "V22R20",
+          "panel_position": 20,
+          "first_token": 180,
+          "first_byte": 919,
+          "different_stop": false,
+          "truncated": false,
+          "missing_ids": false
+        },
+        {
+          "id": "V22R21",
+          "panel_position": 21,
+          "first_token": 127,
+          "first_byte": 445,
+          "different_stop": false,
+          "truncated": false,
+          "missing_ids": false
+        },
+        {
+          "id": "V22R22",
+          "panel_position": 22,
+          "first_token": 130,
+          "first_byte": 678,
+          "different_stop": false,
+          "truncated": false,
+          "missing_ids": false
+        },
+        {
+          "id": "V22R23",
+          "panel_position": 23,
+          "first_token": 96,
+          "first_byte": 332,
+          "different_stop": false,
+          "truncated": false,
+          "missing_ids": false
+        },
+        {
+          "id": "V22R24",
+          "panel_position": 24,
+          "first_token": 40,
+          "first_byte": 161,
+          "different_stop": false,
+          "truncated": false,
+          "missing_ids": false
+        }
+      ],
+      "hip_mismatch_ids": [
+        "V22R01",
+        "V22R02",
+        "V22R03",
+        "V22R04",
+        "V22R05",
+        "V22R06",
+        "V22R07",
+        "V22R08",
+        "V22R09",
+        "V22R10",
+        "V22R11",
+        "V22R12",
+        "V22R13",
+        "V22R14",
+        "V22R15",
+        "V22R16",
+        "V22R17",
+        "V22R18",
+        "V22R19",
+        "V22R20",
+        "V22R21",
+        "V22R22",
+        "V22R23",
+        "V22R24"
+      ],
+      "saved_pct": null
+    },
+    "df15": {
+      "count": 24,
+      "wall_seconds": 2110.8957777000032,
+      "predicted_n": 11608,
+      "predicted_ms": 2087940.664,
+      "server_decode_tps": 5.548050382719113,
+      "count_over_time_tps": 5.559544962241321,
+      "differences": 24,
+      "positions": [
+        {
+          "id": "V22R01",
+          "panel_position": 1,
+          "first_token": 33,
+          "first_byte": 131,
+          "different_stop": false,
+          "truncated": false,
+          "missing_ids": false
+        },
+        {
+          "id": "V22R02",
+          "panel_position": 2,
+          "first_token": 36,
+          "first_byte": 155,
+          "different_stop": false,
+          "truncated": false,
+          "missing_ids": false
+        },
+        {
+          "id": "V22R03",
+          "panel_position": 3,
+          "first_token": 116,
+          "first_byte": 413,
+          "different_stop": false,
+          "truncated": false,
+          "missing_ids": false
+        },
+        {
+          "id": "V22R04",
+          "panel_position": 4,
+          "first_token": 244,
+          "first_byte": 1150,
+          "different_stop": false,
+          "truncated": false,
+          "missing_ids": false
+        },
+        {
+          "id": "V22R05",
+          "panel_position": 5,
+          "first_token": 34,
+          "first_byte": 96,
+          "different_stop": false,
+          "truncated": false,
+          "missing_ids": false
+        },
+        {
+          "id": "V22R06",
+          "panel_position": 6,
+          "first_token": 50,
+          "first_byte": 210,
+          "different_stop": false,
+          "truncated": false,
+          "missing_ids": false
+        },
+        {
+          "id": "V22R07",
+          "panel_position": 7,
+          "first_token": 120,
+          "first_byte": 417,
+          "different_stop": false,
+          "truncated": false,
+          "missing_ids": false
+        },
+        {
+          "id": "V22R08",
+          "panel_position": 8,
+          "first_token": 61,
+          "first_byte": 252,
+          "different_stop": false,
+          "truncated": false,
+          "missing_ids": false
+        },
+        {
+          "id": "V22R09",
+          "panel_position": 9,
+          "first_token": 53,
+          "first_byte": 249,
+          "different_stop": false,
+          "truncated": false,
+          "missing_ids": false
+        },
+        {
+          "id": "V22R10",
+          "panel_position": 10,
+          "first_token": 51,
+          "first_byte": 202,
+          "different_stop": false,
+          "truncated": false,
+          "missing_ids": false
+        },
+        {
+          "id": "V22R11",
+          "panel_position": 11,
+          "first_token": 79,
+          "first_byte": 367,
+          "different_stop": false,
+          "truncated": false,
+          "missing_ids": false
+        },
+        {
+          "id": "V22R12",
+          "panel_position": 12,
+          "first_token": 18,
+          "first_byte": 54,
+          "different_stop": false,
+          "truncated": false,
+          "missing_ids": false
+        },
+        {
+          "id": "V22R13",
+          "panel_position": 13,
+          "first_token": 159,
+          "first_byte": 701,
+          "different_stop": false,
+          "truncated": false,
+          "missing_ids": false
+        },
+        {
+          "id": "V22R14",
+          "panel_position": 14,
+          "first_token": 112,
+          "first_byte": 423,
+          "different_stop": false,
+          "truncated": false,
+          "missing_ids": false
+        },
+        {
+          "id": "V22R15",
+          "panel_position": 15,
+          "first_token": 93,
+          "first_byte": 383,
+          "different_stop": false,
+          "truncated": false,
+          "missing_ids": false
+        },
+        {
+          "id": "V22R16",
+          "panel_position": 16,
+          "first_token": 64,
+          "first_byte": 219,
+          "different_stop": false,
+          "truncated": false,
+          "missing_ids": false
+        },
+        {
+          "id": "V22R17",
+          "panel_position": 17,
+          "first_token": 39,
+          "first_byte": 159,
+          "different_stop": false,
+          "truncated": false,
+          "missing_ids": false
+        },
+        {
+          "id": "V22R18",
+          "panel_position": 18,
+          "first_token": 13,
+          "first_byte": 52,
+          "different_stop": false,
+          "truncated": false,
+          "missing_ids": false
+        },
+        {
+          "id": "V22R19",
+          "panel_position": 19,
+          "first_token": 29,
+          "first_byte": 124,
+          "different_stop": false,
+          "truncated": false,
+          "missing_ids": false
+        },
+        {
+          "id": "V22R20",
+          "panel_position": 20,
+          "first_token": 13,
+          "first_byte": 63,
+          "different_stop": false,
+          "truncated": false,
+          "missing_ids": false
+        },
+        {
+          "id": "V22R21",
+          "panel_position": 21,
+          "first_token": 14,
+          "first_byte": 41,
+          "different_stop": false,
+          "truncated": false,
+          "missing_ids": false
+        },
+        {
+          "id": "V22R22",
+          "panel_position": 22,
+          "first_token": 130,
+          "first_byte": 678,
+          "different_stop": false,
+          "truncated": false,
+          "missing_ids": false
+        },
+        {
+          "id": "V22R23",
+          "panel_position": 23,
+          "first_token": 219,
+          "first_byte": 743,
+          "different_stop": false,
+          "truncated": false,
+          "missing_ids": false
+        },
+        {
+          "id": "V22R24",
+          "panel_position": 24,
+          "first_token": 34,
+          "first_byte": 135,
+          "different_stop": false,
+          "truncated": false,
+          "missing_ids": false
+        }
+      ],
+      "hip_mismatch_ids": [
+        "V22R01",
+        "V22R02",
+        "V22R03",
+        "V22R04",
+        "V22R05",
+        "V22R06",
+        "V22R07",
+        "V22R08",
+        "V22R09",
+        "V22R10",
+        "V22R11",
+        "V22R12",
+        "V22R13",
+        "V22R14",
+        "V22R15",
+        "V22R16",
+        "V22R17",
+        "V22R18",
+        "V22R19",
+        "V22R20",
+        "V22R21",
+        "V22R22",
+        "V22R23",
+        "V22R24"
+      ],
+      "saved_pct": null
+    }
+  },
+  "JSON": {
+    "base": {
+      "count": 2,
+      "wall_seconds": 74.39308650005842,
+      "predicted_n": 986,
+      "predicted_ms": 71250.68400000001,
+      "server_decode_tps": 13.810393736009607,
+      "count_over_time_tps": 13.838463641977105,
+      "differences": 0,
+      "positions": [],
+      "hip_mismatch_ids": [],
+      "saved_pct": 0.0
+    },
+    "ng12": {
+      "count": 2,
+      "wall_seconds": 74.48004039999796,
+      "predicted_n": 986,
+      "predicted_ms": 71339.59700000001,
+      "server_decode_tps": 13.793181366023134,
+      "count_over_time_tps": 13.82121628749879,
+      "differences": 0,
+      "positions": [],
+      "hip_mismatch_ids": [],
+      "saved_pct": -0.11688438271677537
+    },
+    "ng3": {
+      "count": 2,
+      "wall_seconds": 51.38965669996105,
+      "predicted_n": 986,
+      "predicted_ms": 48208.323000000004,
+      "server_decode_tps": 20.41141319103757,
+      "count_over_time_tps": 20.452899803214475,
+      "differences": 0,
+      "positions": [],
+      "hip_mismatch_ids": [],
+      "saved_pct": 30.92146176792826
+    },
+    "df7": {
+      "count": 2,
+      "wall_seconds": 22.85284020000836,
+      "predicted_n": 986,
+      "predicted_ms": 19967.405,
+      "server_decode_tps": 49.28031459270747,
+      "count_over_time_tps": 49.38047783374956,
+      "differences": 0,
+      "positions": [],
+      "hip_mismatch_ids": [],
+      "saved_pct": 69.28096241847632
+    },
+    "df15": {
+      "count": 2,
+      "wall_seconds": 22.887442499981262,
+      "predicted_n": 986,
+      "predicted_ms": 19988.22,
+      "server_decode_tps": 49.228995878572476,
+      "count_over_time_tps": 49.32905481328502,
+      "differences": 0,
+      "positions": [],
+      "hip_mismatch_ids": [],
+      "saved_pct": 69.23444962864487
+    }
+  }
+}

@@ -8,7 +8,7 @@ This is an independent, AI-assisted learning project. I initiated the project, p
 
 [45-second film with separate German subtitles](media/Glimmer-Studie.mp4) · [Subtitles](media/Glimmer-Studie.srt) · [Technical notes in German](docs/Methode.md) · [V22 protocol](docs/V22-plan.md)
 
-## What the hardware measurements show
+## HIP results
 
 Windows · Radeon 8060S · Ryzen AI Max+ 395 · 128 GB · HIP · Muse Glimmer 1.5 30B INT4 Q4_K · greedy decoding. Each row compares the same inputs and weights. The two panels use different methods.
 
@@ -21,6 +21,16 @@ Windows · Radeon 8060S · Ryzen AI Max+ 395 · 128 GB · HIP · Muse Glimmer 1.
 V22 now saved **16.63% of total time** on regular prose. The descriptive 95% paired block interval is 14.42–18.35%. This was a secondary comparison. The prespecified primary contrast, V22 pair versus V19, saved 2.22% [1.65–2.73%]. None of the 20 regular texts reached 20 visible tokens/s. The four unusual cases materially change the aggregate.
 
 All three prose variants matched the original token IDs, bytes and stop reasons on 24 prompts each. Exact agreement preserves the original model's mistakes too. The experiment does not establish semantic accuracy on unseen inputs or a quality-loss bound. Prefix reuse differs across programs, so time savings measure whole systems.
+
+## Vulkan results on the same prompts
+
+[Full report, first divergent tokens and all 130 measurements](results/vulkan/) · [CSV](results/vulkan/measurements.csv) · [Reproducible records](results/vulkan/records.zip)
+
+On the two targeted JSON tasks, DFlash-2 with up to seven draft tokens reached **49.28 server decode tokens/s** against **13.81** for the Vulkan baseline. Total time fell from 74.39 to 22.85 seconds (69.28% saved) with identical outputs. The 15-token setting was within 0.04 seconds in total. Each setting finished first on one task.
+
+On 24 prose prompts the Vulkan baseline reached 13.75 server decode tokens/s. N-gram 12/48 reached 14.20 with three changed outputs. N-gram 3/4 reached 13.86, DFlash-2 with seven reached 11.86 and DFlash-2 with fifteen reached 5.55. Each of these last three changed all 24 outputs. **No prose time-saving claim passes the equality check.** A changed output alone does not establish lower semantic quality.
+
+The Vulkan and historical HIP baselines differed on all 24 prose prompts. The backends also use different timing conventions. Each comparison uses its own baseline.
 
 ## How to inspect the evidence
 
@@ -35,7 +45,7 @@ python ngram_replay.py
 - [100 measurements](data/measurements.csv), [26 rendered prompts](data/prompts.json), [reference IDs](data/reference.json), [reconstructed prompt IDs](data/prompt_ids.json). The prompt IDs were regenerated with the project tokenizer and checked against logged lengths and boundary tokens. Reference IDs include the end token when present.
 - The analysis checks recorded digests and recalculates rates and intervals. The public table contains output digests. Independent per-arm traces from the original experiment are in the [measurement archive](https://drive.google.com/file/d/14fNMsxAoDjw0tDYdrjczEmz3FLIpEUuz/view). The original capture process ran locally.
 - [C++ study excerpts](src/) show template induction, the token gate, verification and rollback. They depend on the research runtime. The Python analysis runs independently. This release does not contain model weights, a complete HIP build or the training environment.
-- [Benchmark harness](benchmark.py) and [external comparison protocol](docs/Baselines.md). **Local DFlash-2 and llama.cpp server speed comparisons are pending.** The N-gram diagnostic counts matching proposals on saved histories only.
+- [Benchmark harness](benchmark.py) and [external comparison protocol](docs/Baselines.md). [Completed Vulkan comparison](results/vulkan/). The N-gram diagnostic counts matching proposals on saved histories only.
 
 ## Prior work
 
