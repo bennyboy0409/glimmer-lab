@@ -1,0 +1,13 @@
+__pycache__/
+*.gguf
+*.bin
+*.exe
+*.dll
+*.log
+*.wav
+*.zip
+*.obj
+.env*
+run*/
+smoke*/
+outputs/

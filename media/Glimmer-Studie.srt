@@ -1,0 +1,39 @@
+1
+00:00:00,000 --> 00:00:04,000
+Ich wollte eine KI schneller machen, indem sie Teile überspringt.
+
+2
+00:00:04,000 --> 00:00:08,000
+Sie wurde schneller. Und deutlich schlechter.
+
+3
+00:00:08,000 --> 00:00:12,000
+Von 144 Aufgaben löste sie nur noch 57 statt 101.
+
+4
+00:00:12,000 --> 00:00:16,000
+Also verwarf ich diese Variante und änderte die Frage.
+
+5
+00:00:16,000 --> 00:00:20,000
+Was, wenn die KI mehrere Vorschläge auf einmal prüft?
+
+6
+00:00:20,000 --> 00:00:24,000
+Bei JSON erkennt der Prototyp nach zwei Zeilen die Vorlage.
+
+7
+00:00:24,000 --> 00:00:28,000
+Glimmer prüft jede Fortsetzung. Hier siehst du die Messdaten im Zeitraffer.
+
+8
+00:00:28,000 --> 00:00:34,000
+Bei zwei JSON-Aufgaben stieg der Durchsatz auf das Zweieinhalbfache.
+
+9
+00:00:34,000 --> 00:00:40,000
+Bei zwanzig regulären freien Texten sparte das Verfahren knapp siebzehn Prozent der Zeit.
+
+10
+00:00:40,000 --> 00:00:45,000
+Ich leitete den Versuch. KI-Agenten übernahmen Code, Training und Auswertung.
