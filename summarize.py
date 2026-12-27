@@ -33,12 +33,15 @@ def measure(vals, refs):
     total = sum(v['wall'] for v in refs)
     timings = [v['response']['timings'] for v in vals]
     for t in timings:
-        if not (t['predicted_n'] > 0 and math.isfinite(t['predicted_ms']) and t['predicted_ms'] > 0):
+        if not (t['predicted_n'] > 0 and math.isfinite(t['predicted_ms']) and t['predicted_ms'] > 0
+                and math.isfinite(t['predicted_per_second']) and t['predicted_per_second'] >= 0):
             raise ValueError('Invalid server timing')
     n = sum(t['predicted_n'] for t in timings)
     ms = sum(t['predicted_ms'] for t in timings)
+    rate=sum(t['predicted_per_second']*t['predicted_ms'] for t in timings)/ms
     return dict(count=len(vals), wall_seconds=elapsed, predicted_n=n, predicted_ms=ms,
-                server_decode_tps=1000*n/ms, differences=len(bad), positions=bad,
+                server_decode_tps=rate, count_over_time_tps=1000*n/ms,
+                differences=len(bad), positions=bad,
                 hip_mismatch_ids=[v['id'] for v in vals if not v['exact']],
                 saved_pct=None if bad else 100*(1-elapsed/total))
 

@@ -12,6 +12,10 @@
 - Zum Vulkan-Original werden Aufgaben-ID, Position im Panel sowie erste abweichende Token- und Byteposition ab 1 berichtet. Auch abweichende Stopps, fehlende IDs und Kürzungen sperren die Zeitersparnis des betroffenen Arms im jeweiligen Panel. Abweichungen zur alten HIP-Referenz werden zusätzlich separat aufgeführt. Prosa und JSON bleiben getrennt. Es gibt keine hardwareübergreifenden Gewinnquoten.
 - Der 32-Token-Funktionstest umfasst eine Prosa- und eine JSON-Aufgabe je Arm. Er dient der Prüfung der Laufzeit und der Antworten. Abweichungen zur HIP-Historie werden dokumentiert. Die Entscheidung über Ausgabeidentität innerhalb von Vulkan erfolgt gegen die neue Referenz. Die Hauptserie hat ein Zeitlimit von 300 Minuten. Sie enthält alle fünf Arme auch bei negativen Befunden.
 
+## Präzisierung nach dem Smoke-Test, vor der Hauptserie
+
+Im 32-Token-Test meldet der Vulkan-Server beim ersten Text 32 predicted_n, 2.184,575 ms und 14,1904 Token/s. Die ausgegebene Rate entspricht 31 zeitlich erfassten Schritten. Der erste Token gehört bei diesem Build zur Eingabeverarbeitung. Daher wird die direkt gelieferte Rate predicted_per_second je Aufgabe mit deren predicted_ms gewichtet. Die ursprüngliche Formel bleibt im JSON unter count_over_time_tps erhalten. Für die Zeitersparnis gilt unverändert die gemessene Gesamtzeit. Der Vulkan-Basislauf weicht schon bei Token 5 von der früheren HIP-Antwort ab. Maßgeblich für die neuen Paarvergleiche ist ausschließlich das Vulkan-Original.
+
 ## Vorab festgelegter Ablauf
 
 Die 24 Freitexte und zwei JSON-Aufgaben getrennt auswerten. Zuerst ein kurzer Funktionstest mit 32 Tokens, anschließend je ein frischer Server pro Block und Arm in rotierender Reihenfolge. In allen Armen dieselben eingerenderten Prompts, Greedy, keine Wiederverwendung des Prompt-Caches, dieselbe GGUF-Prüfsumme und 8.192 Kontextpositionen. Für DFlash-2 die INT4-Q4_K-Datei aus dem verlinkten Meta-Repository verwenden. Die N-Gramm-Diagnose wurde vor dem Lauf betrachtet. ng3 ist explorativ.

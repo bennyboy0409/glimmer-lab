@@ -60,12 +60,13 @@ class Study(TestCase):
         from summarize import measure
         def row(k, ids, n, ms):
             return dict(id=k, wall=2, exact=True, response=dict(tokens=ids, content="x", stop_type="eos",
-                        timings=dict(predicted_n=n, predicted_ms=ms)))
+                        timings=dict(predicted_n=n, predicted_ms=ms, predicted_per_second=1000*(n-1)/ms)))
         a=row("A",[1,2],2,100)
         b=row("B",[1,2,3],3,400)
         c=row("B",[1,4,3],3,400)
         diff=measure([a,b],[a,c])
-        self.assertEqual(diff["server_decode_tps"],10)
+        self.assertEqual(diff["server_decode_tps"],6)
+        self.assertEqual(diff["count_over_time_tps"],10)
         self.assertEqual(diff["differences"],1)
         self.assertEqual(diff["positions"][0]["panel_position"],2)
         self.assertEqual(diff["positions"][0]["first_token"],2)
