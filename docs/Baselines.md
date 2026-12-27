@@ -16,6 +16,8 @@
 
 Im 32-Token-Test meldet der Vulkan-Server beim ersten Text 32 predicted_n, 2.184,575 ms und 14,1904 Token/s. Die ausgegebene Rate entspricht 31 zeitlich erfassten Schritten. Der erste Token gehört bei diesem Build zur Eingabeverarbeitung. Daher wird die direkt gelieferte Rate predicted_per_second je Aufgabe mit deren predicted_ms gewichtet. Die ursprüngliche Formel bleibt im JSON unter count_over_time_tps erhalten. Für die Zeitersparnis gilt unverändert die gemessene Gesamtzeit. Der Vulkan-Basislauf weicht schon bei Token 5 von der früheren HIP-Antwort ab. Maßgeblich für die neuen Paarvergleiche ist ausschließlich das Vulkan-Original.
 
+Der kurze df7-Test lag bei 2,43 Server-Token/s. Ein 185-Sekunden-Timeout könnte lange Antworten gerade bei langsamen Verfahren ausschließen. Deshalb gilt für alle Arme dieselbe Obergrenze von 1.200 Sekunden je HTTP-Anfrage, begrenzt durch die Restzeit der 300-Minuten-Serie. Die Zahl der Tokens, Methodenauswahl und Wertung bleiben gleich. Die kurzen Läufe zählen nicht zur Messreihe.
+
 ## Vorab festgelegter Ablauf
 
 Die 24 Freitexte und zwei JSON-Aufgaben getrennt auswerten. Zuerst ein kurzer Funktionstest mit 32 Tokens, anschließend je ein frischer Server pro Block und Arm in rotierender Reihenfolge. In allen Armen dieselben eingerenderten Prompts, Greedy, keine Wiederverwendung des Prompt-Caches, dieselbe GGUF-Prüfsumme und 8.192 Kontextpositionen. Für DFlash-2 die INT4-Q4_K-Datei aus dem verlinkten Meta-Repository verwenden. Die N-Gramm-Diagnose wurde vor dem Lauf betrachtet. ng3 ist explorativ.

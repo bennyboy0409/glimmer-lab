@@ -129,7 +129,8 @@ def run(args):
                         time.sleep(1)
                     def generate(ids,n):
                         return post(port,'/completion',dict(prompt=ids,n_predict=n,temperature=0,top_k=1,
-                                    seed=2226,cache_prompt=False,return_tokens=True,stream=False,ignore_eos=False))
+                                    seed=2226,cache_prompt=False,return_tokens=True,stream=False,ignore_eos=False),
+                                    timeout=min(1200,max(1,deadline-time.monotonic())))
                     generate(inputs[tasks[0]['id']][:24],5)
                     for t in tasks:
                         if t['block']!=block:continue
